@@ -1,0 +1,88 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #2b2b2b;
+  color: #fff;
+  padding: 20px;
+}
+
+/* Main wrapper */
+.dashboard-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  color: #d8a35d;
+}
+
+/* Form box */
+.expense-form {
+  background: #3a3a3a;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+/* Inputs layout */
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #555;
+  color: #fff;
+}
+
+/* Button */
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: #d8a35d;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-btn:hover {
+  background: #c08c49;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #3a3a3a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: #4a4a4a;
+  color: #d8a35d;
+}
+
+tr:nth-child(even) {
+  background: #353535;
+}
+
+tr:hover {
+  background: #444;
+}

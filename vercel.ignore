@@ -1,0 +1,23 @@
+# Ignore backend entirely (you deploy backend to Render)
+backend/
+
+# Ignore node_modules
+node_modules/
+frontend/node_modules/
+
+# Ignore environment files
+.env
+.env.*
+frontend/.env
+
+# Ignore build folders
+dist/
+frontend/dist/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore logs
+*.log
+logs/

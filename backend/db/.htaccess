@@ -1,0 +1,3 @@
+# Place this inside directory you want to block (or use on root with folder match)
+Order allow,deny
+Deny from all
