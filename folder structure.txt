@@ -1,0 +1,46 @@
+expense-tracker/
+├── .gitignore
+├── .htaccess                  # Web server rules (for Apache hosting)
+├── Overview.txt               # Project overview / notes
+├── package                    # (unclear — might be unnecessary if empty)
+├── package.json               # Root-level Node.js dependencies (if any)
+├── README.md                  # Project documentation
+├── vercel.ignore              # Files to ignore for Vercel deployment
+│
+├── backend/                   # Backend server
+│   ├── .env                   # Environment variables (local secrets)
+│   ├── .env.example           # Template for environment variables
+│   ├── package.json           # Backend dependencies
+│   ├── server.js              # Main Express server
+│   │
+│   ├── db/                    # Database connection & queries
+│   │   ├── .htaccess
+│   │   └── index.js           # DB connection setup
+│   │
+│   ├── migrations/            # SQL migration scripts
+│   │   └── 001_init.sql       # Initial database schema
+│   │
+│   └── routes/                # Express route handlers
+│       ├── auth.js            # User authentication routes
+│       └── expenses.js        # Expense CRUD routes
+│
+├── frontend/                  # Frontend React app
+│   ├── index.html
+│   ├── package.json           # Frontend dependencies
+│   ├── vite.config.js         # Vite bundler config
+│   │
+│   └── src/
+│       ├── api.js             # API helper functions
+│       ├── App.jsx            # Root React component
+│       ├── index.css          # Global CSS
+│       ├── main.jsx           # Frontend entry point
+│       │
+│       ├── css/               # Component-specific CSS
+│       │   ├── Dashboard.css
+│       │   ├── Login.css
+│       │   └── Register.css
+│       │
+│       └── pages/             # React pages
+│           ├── Dashboard.jsx
+│           ├── Login.jsx
+│           └── Register.jsx

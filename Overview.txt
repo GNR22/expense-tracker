@@ -1,0 +1,111 @@
+✅ PROJECT OVERVIEW — EXPENSE TRACKER SYSTEM
+📌 What This Project Is
+
+A full-stack expense tracking system where users can:
+
+Create an account
+
+Log in securely
+
+Add expenses (product name, price, date)
+
+View them in a dashboard
+
+Delete expenses
+
+Have complete privacy — every user sees ONLY their own data
+
+It works locally now, but is structured for deployment later.
+
+🧩 TECHNOLOGIES USED
+Frontend (React)
+
+React + JSX
+
+React Router
+
+Axios (API calls)
+
+Custom CSS (clean dark theme)
+
+Vite for local dev server
+
+Backend (Node.js + Express)
+
+Express routes:
+
+/auth/register
+
+/auth/login
+
+/api/expenses (GET, POST, DELETE)
+
+Middleware:
+
+JWT Authentication
+
+Rate limiting, Helmet, CORS
+
+dotenv for env variables
+
+Database (PostgreSQL)
+
+Two main tables:
+
+users
+column	type
+id	serial PK
+email	varchar
+password_hash	text
+created_at	timestamp
+expenses
+column	type
+id	serial PK
+user_id	FK → users.id
+product_name	varchar
+price	numeric
+expense_date	date
+created_at	timestamp
+
+All expense actions are tied to the logged-in user.
+
+📁 CURRENT FOLDER STRUCTURE
+expense-tracker/
+│
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── .env
+│   ├── db/
+│   │   └── index.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   └── expenses.js   ← includes delete function
+│   └── migrations/
+│       └── 001_init.sql
+│
+└── frontend/
+    ├── index.html
+    ├── src/
+    │   ├── pages/
+    │   │   ├── Login.jsx
+    │   │   ├── Register.jsx
+    │   │   └── Dashboard.jsx  ← delete button included
+    │   ├── css/
+    │   │   ├── Login.css
+    │   │   ├── Register.css
+    │   │   └── Dashboard.css
+    │   └── lib/
+    │       └── api.js
+    └── package.json
+
+🎯 SUMMARY OF WHAT YOU HAVE
+
+You now have a fully functional expense tracker with:
+
+✔ User authentication
+✔ Token-secured backend
+✔ PostgreSQL database
+✔ Add / list / delete expenses
+✔ Working dashboard UI
+✔ Clean project structure

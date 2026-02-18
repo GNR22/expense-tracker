@@ -1,0 +1,73 @@
+-- Database: expense_tracker_db
+
+-- DROP DATABASE IF EXISTS expense_tracker_db;
+
+CREATE DATABASE expense_tracker_db
+    WITH
+    OWNER = postgres
+    ENCODING = 'UTF8'
+    LC_COLLATE = 'en-US'
+    LC_CTYPE = 'en-US'
+    LOCALE_PROVIDER = 'libc'
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
+
+-GRANT TEMPORARY, CONNECT ON DATABASE expense_tracker_db TO PUBLIC;
+-GRANT CONNECT ON DATABASE expense_tracker_db TO expense_app_user;
+-GRANT ALL ON DATABASE expense_tracker_db TO postgres;
+
+
+
+
+-- Table: public.expenses
+
+-- DROP TABLE IF EXISTS public.expenses;
+
+CREATE TABLE IF NOT EXISTS public.expenses
+(
+    id integer NOT NULL DEFAULT nextval('expenses_id_seq'::regclass),
+    user_id integer NOT NULL,
+    product_name text COLLATE pg_catalog."default" NOT NULL,
+    price numeric(12,2) NOT NULL,
+    expense_date date NOT NULL,
+    created_at timestamp without time zone DEFAULT now(),
+    CONSTRAINT expenses_pkey PRIMARY KEY (id),
+    CONSTRAINT expenses_user_id_fkey FOREIGN KEY (user_id)
+        REFERENCES public.users (id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE CASCADE,
+    CONSTRAINT expenses_price_check CHECK (price >= 0::numeric)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.expenses
+    OWNER to expense_app_user;
+
+-GRANT ALL ON TABLE public.expenses TO expense_app_user;
+
+
+
+
+-- Table: public.users
+
+-- DROP TABLE IF EXISTS public.users;
+
+CREATE TABLE IF NOT EXISTS public.users
+(
+    id integer NOT NULL DEFAULT nextval('users_id_seq'::regclass),
+    email character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    password_hash text COLLATE pg_catalog."default" NOT NULL,
+    created_at timestamp without time zone DEFAULT now(),
+    CONSTRAINT users_pkey PRIMARY KEY (id),
+    CONSTRAINT users_email_key UNIQUE (email)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.users
+    OWNER to expense_app_user;
+
+-GRANT ALL ON TABLE public.users TO expense_app_user;
+
